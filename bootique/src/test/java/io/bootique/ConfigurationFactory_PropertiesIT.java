@@ -84,7 +84,7 @@ public class ConfigurationFactory_PropertiesIT {
         TestOverrideValueArrayBean b = runtime.getInstance(ConfigurationFactory.class)
                 .config(TestOverrideValueArrayBean.class, "testOverrideValueArray");
 
-        assertEquals("i", b.h.get(0));
+        assertEquals("i", b.h.getFirst());
         assertEquals("J", b.h.get(1));
         assertEquals("k", b.h.get(2));
     }
@@ -100,7 +100,7 @@ public class ConfigurationFactory_PropertiesIT {
                 .config(TestOverrideValueArrayBean.class, "testOverrideValueArrayEmpty");
 
         assertEquals(3, b.h.size());
-        assertEquals("J", b.h.get(0));
+        assertEquals("J", b.h.getFirst());
         assertEquals("A", b.h.get(1));
         assertEquals("Z", b.h.get(2));
     }
@@ -112,7 +112,7 @@ public class ConfigurationFactory_PropertiesIT {
         TestOverrideObjectArrayBean b = runtime.getInstance(ConfigurationFactory.class)
                 .config(TestOverrideObjectArrayBean.class, "testOverrideObjectArray");
 
-        assertEquals(1, b.d.get(0).e);
+        assertEquals(1, b.d.getFirst().e);
         assertEquals(20, b.d.get(1).e);
     }
 
@@ -124,7 +124,7 @@ public class ConfigurationFactory_PropertiesIT {
         TestOverrideObjectArrayBean b = runtime.getInstance(ConfigurationFactory.class)
                 .config(TestOverrideObjectArrayBean.class, "testOverrideObjectArray");
 
-        assertEquals(1, b.d.get(0).e);
+        assertEquals(1, b.d.getFirst().e);
         assertEquals(2, b.d.get(1).e);
         assertEquals(3, b.d.get(2).e);
     }

@@ -52,7 +52,7 @@ public class ConfigMetadataIT {
     @Test
     public void singleConfig() {
         ModuleCrate crate = ModuleCrate
-                .of(b -> {
+                .of(_ -> {
                 })
                 .moduleName("my")
                 .config("pf", TestConfig.class).build();
@@ -95,7 +95,7 @@ public class ConfigMetadataIT {
     @Test
     public void recursiveConfig() {
         ModuleCrate crate = ModuleCrate
-                .of(b -> {
+                .of(_ -> {
                 })
                 .moduleName("my")
                 .config("pf", TestRecursiveConfig.class).build();
@@ -123,30 +123,32 @@ public class ConfigMetadataIT {
         String help = buffer.toString();
         assertNotNull(help);
 
-        assertEquals("<value>:\n" +
-                "      #\n" +
-                "      # Resolved as 'io.bootique.meta.config.ConfigMetadataIT$TestRecursiveConfig'.\n" +
-                "      #\n" +
-                "\n" +
-                "      p3:\n" +
-                "            #\n" +
-                "            # Resolved as 'io.bootique.meta.config.ConfigMetadataIT$TestRecursiveConfig'.\n" +
-                "            #\n" +
-                "      p4:\n" +
-                "            #\n" +
-                "            # Resolved as 'List<io.bootique.meta.config.ConfigMetadataIT$TestRecursiveConfig>'.\n" +
-                "            #\n" +
-                "            -\n" +
-                "                  #\n" +
-                "                  # Resolved as 'io.bootique.meta.config.ConfigMetadataIT$TestRecursiveConfig'.\n" +
-                "                  #\n", help.replace("\r", ""));
+        assertEquals("""
+                <value>:
+                      #
+                      # Resolved as 'io.bootique.meta.config.ConfigMetadataIT$TestRecursiveConfig'.
+                      #
+                
+                      p3:
+                            #
+                            # Resolved as 'io.bootique.meta.config.ConfigMetadataIT$TestRecursiveConfig'.
+                            #
+                      p4:
+                            #
+                            # Resolved as 'List<io.bootique.meta.config.ConfigMetadataIT$TestRecursiveConfig>'.
+                            #
+                            -
+                                  #
+                                  # Resolved as 'io.bootique.meta.config.ConfigMetadataIT$TestRecursiveConfig'.
+                                  #
+                """, help.replace("\r", ""));
     }
 
 
     @Test
     public void valueObjectConfig() {
         ModuleCrate crate = ModuleCrate
-                .of(b -> {
+                .of(_ -> {
                 })
                 .moduleName("my")
                 .config("pf", TestValueObjectConfig.class).build();
@@ -176,14 +178,16 @@ public class ConfigMetadataIT {
         String help = buffer.toString();
         assertNotNull(help);
 
-        assertEquals("<value>:\n" +
-                "      #\n" +
-                "      # Resolved as 'io.bootique.meta.config.ConfigMetadataIT$TestValueObjectConfig'.\n" +
-                "      #\n" +
-                "\n" +
-                "      # (p1 desc)\n" +
-                "      # Resolved as 'io.bootique.meta.config.ConfigMetadataIT$TestVO'.\n" +
-                "      p1: <Test Value Object>\n", help.replace("\r", ""));
+        assertEquals("""
+                <value>:
+                      #
+                      # Resolved as 'io.bootique.meta.config.ConfigMetadataIT$TestValueObjectConfig'.
+                      #
+                
+                      # (p1 desc)
+                      # Resolved as 'io.bootique.meta.config.ConfigMetadataIT$TestVO'.
+                      p1: <Test Value Object>
+                """, help.replace("\r", ""));
     }
 
     @Test

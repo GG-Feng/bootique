@@ -165,7 +165,7 @@ public class DefaultInjector implements Injector {
         }
         Binding<?> oldBinding = bindings.put(bindingKey, binding);
         if (oldBinding == null) {
-            keysByRawType.computeIfAbsent(bindingKey.getType().getRawType(), type -> new ArrayList<>(1))
+            keysByRawType.computeIfAbsent(bindingKey.getType().getRawType(), _ -> new ArrayList<>(1))
                     .add(bindingKey);
         }
         if (!canOverride(oldBinding)) {
@@ -196,7 +196,7 @@ public class DefaultInjector implements Injector {
         if (isShutdown) {
             throwException("Injector is shutdown");
         }
-        return (Decoration<T>) decorations.computeIfAbsent(bindingKey, bk -> new Decoration<>());
+        return (Decoration<T>) decorations.computeIfAbsent(bindingKey, _ -> new Decoration<>());
     }
 
     <T> void putDecorationAfter(Key<T> bindingKey, DecoratorProvider<T> decoratorProvider) {
@@ -291,7 +291,7 @@ public class DefaultInjector implements Injector {
     @SuppressWarnings("unchecked")
     private <T> Binding<T> createDynamicBinding(Key<T> key) {
         // Compute new bindings for given key
-        return (Binding<T>) bindings.compute(key, (k, oldBinding) -> {
+        return (Binding<T>) bindings.compute(key, (_, oldBinding) -> {
             if (oldBinding == null && !allowDynamicBinding) {
                 throwException("DI container has no binding for key %s and dynamic bindings are disabled.", key);
             }

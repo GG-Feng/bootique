@@ -89,7 +89,7 @@ public class DefaultShutdownManagerIT {
                 // spinning...
                 try {
                     wait(1000);
-                } catch (Throwable th) {
+                } catch (Throwable _) {
                 }
 
                 // TODO: bad .. this will keep spinning until all tests are run

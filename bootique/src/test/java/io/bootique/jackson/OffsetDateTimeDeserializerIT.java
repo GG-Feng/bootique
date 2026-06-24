@@ -53,9 +53,10 @@ public class OffsetDateTimeDeserializerIT extends DeserializerTestBase {
 
     @Test
     public void deserialization03() throws IOException {
-        Bean1 bean1 = deserialize(Bean1.class, "a: \"x\"\n" +
-                "c:\n" +
-                "  offsetDateTime: 2017-09-02T10:15:30+01:00");
+        Bean1 bean1 = deserialize(Bean1.class, """
+                a: "x"
+                c:
+                  offsetDateTime: 2017-09-02T10:15:30+01:00""");
         assertEquals(OffsetDateTime.of(2017, 9, 2, 10, 15, 30, 0, ZoneOffset.ofHours(1)), bean1.c.offsetDateTime);
     }
 

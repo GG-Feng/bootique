@@ -63,7 +63,7 @@ public class ConfigMetadataCompilerTest {
     }
 
     private ConfigMetadataCompiler createCompiler() {
-        return createCompiler(t -> Stream.empty());
+        return createCompiler(_ -> Stream.empty());
     }
 
     private ConfigMetadataCompiler createCompiler(Function<Class<?>, Stream<Class<?>>> subclassProvider) {
@@ -259,7 +259,7 @@ public class ConfigMetadataCompilerTest {
         TypeRef<Map<String, BigDecimal>> tr1 = new TypeRef<Map<String, BigDecimal>>() {
         };
 
-        ConfigMapMetadata md = (ConfigMapMetadata) createCompiler(t -> Stream.empty())
+        ConfigMapMetadata md = (ConfigMapMetadata) createCompiler(_ -> Stream.empty())
                 .compile("prefix", tr1.getType());
 
         assertNotNull(md);

@@ -45,7 +45,7 @@ public class Bootique_Help_VarsIT {
 
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         BootLogger logger = new DefaultBootLogger(false, new PrintStream(out), new PrintStream(System.err));
-        BQModule m = b -> {
+        BQModule m = _ -> {
         };
 
         appManager.run(Bootique.app("--help")
@@ -67,7 +67,7 @@ public class Bootique_Help_VarsIT {
 
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         BootLogger logger = new DefaultBootLogger(false, new PrintStream(out), new PrintStream(System.err));
-        BQModule m = b -> {
+        BQModule m = _ -> {
         };
 
         CommandOutcome run = appManager.run(Bootique.app("--help")
@@ -91,7 +91,7 @@ public class Bootique_Help_VarsIT {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         BootLogger logger = new DefaultBootLogger(false, new PrintStream(out), new PrintStream(System.err));
 
-        BQModule m = b -> {
+        BQModule m = _ -> {
         };
 
         CommandOutcome run = appManager.run(Bootique.app("--help")
@@ -116,7 +116,7 @@ public class Bootique_Help_VarsIT {
 
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         BootLogger logger = new DefaultBootLogger(false, new PrintStream(out), new PrintStream(System.err));
-        BQModule m = b -> {
+        BQModule m = _ -> {
         };
 
         CommandOutcome run = appManager.run(Bootique.app("--help")
@@ -142,7 +142,7 @@ public class Bootique_Help_VarsIT {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         BootLogger logger = new DefaultBootLogger(false, new PrintStream(out), new PrintStream(System.err));
 
-        BQModule m = b -> {
+        BQModule m = _ -> {
         };
 
         CommandOutcome run = appManager.run(Bootique.app("--help")
@@ -164,7 +164,7 @@ public class Bootique_Help_VarsIT {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         BootLogger logger = new DefaultBootLogger(true, new PrintStream(out), new PrintStream(System.err));
 
-        BQModule m = b -> {
+        BQModule m = _ -> {
         };
 
         CommandOutcome run = appManager.run(Bootique.app("--help")
@@ -187,7 +187,7 @@ public class Bootique_Help_VarsIT {
 
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         BootLogger logger = new DefaultBootLogger(false, new PrintStream(out), new PrintStream(System.err));
-        BQModule m = b -> {
+        BQModule m = _ -> {
         };
 
         CommandOutcome run = appManager.run(Bootique.app("--help")

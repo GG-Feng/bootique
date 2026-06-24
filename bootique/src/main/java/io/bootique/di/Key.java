@@ -171,16 +171,14 @@ public class Key<T> {
 
     protected Key(TypeLiteral<T> type, Annotation annotationInstance) {
         this.type = TypeLiteral.normalize(type);
-        if (annotationInstance == null) {
-            // null annotation type treated as no qualifier
-            this.qualifier = NO_QUALIFIER;
-        } else if (annotationInstance instanceof Named n) {
-            // special case for @Named annotation
-            String name = n.value();
-            this.qualifier = !name.isEmpty() ? new NamedKeyQualifier(name) : NO_QUALIFIER;
-        } else {
-            // general case
-            this.qualifier = new AnnotationTypeQualifier(annotationInstance.annotationType());
+        switch (annotationInstance) {
+            case null -> this.qualifier = NO_QUALIFIER;
+            case Named n -> {
+                // special case for @Named annotation
+                String name = n.value();
+                this.qualifier = !name.isEmpty() ? new NamedKeyQualifier(name) : NO_QUALIFIER;
+            }
+            default -> this.qualifier = new AnnotationTypeQualifier(annotationInstance.annotationType());
         }
     }
 

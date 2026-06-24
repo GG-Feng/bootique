@@ -78,7 +78,7 @@ public class ManagedTestRuntime {
         LOGGER.debug(() -> "Stopping Bootique runtime '" + name + "'...");
         try {
             runtime.shutdown();
-        } catch (Exception e) {
+        } catch (Exception _) {
             // ignore...
         }
     }

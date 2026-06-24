@@ -92,7 +92,7 @@ public class JsonConfigurationFactoryTest {
         }, "");
 
         assertNotNull(l);
-        assertEquals("SS", l.get(0));
+        assertEquals("SS", l.getFirst());
         assertEquals(55, l.get(1));
     }
 
@@ -106,14 +106,14 @@ public class JsonConfigurationFactoryTest {
         assertNotNull(l);
         assertEquals(2, l.size());
 
-        List<Object> sl1 = l.get(0);
+        List<Object> sl1 = l.getFirst();
         assertEquals(2, sl1.size());
-        assertEquals("SS", sl1.get(0));
+        assertEquals("SS", sl1.getFirst());
         assertEquals(55, sl1.get(1));
 
         List<Object> sl2 = l.get(1);
         assertEquals(1, sl2.size());
-        assertEquals("X", sl2.get(0));
+        assertEquals("X", sl2.getFirst());
     }
 
     @Test

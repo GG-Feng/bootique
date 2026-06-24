@@ -94,7 +94,7 @@ public class BQApp_DaemonIT {
             while (!stopped) {
                 try {
                     Thread.sleep(100);
-                } catch (InterruptedException e) {
+                } catch (InterruptedException _) {
                     // ignore...
                 }
             }

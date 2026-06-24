@@ -47,7 +47,7 @@ public class ModulesSorterTest {
         List<ModuleCrate> modules = sorter.uniqueCratesInLoadOrder(List.of(builtModules.get(2)));
 
         assertEquals(1, modules.size());
-        assertSame(testModules.get(2), modules.get(0).getModule());
+        assertSame(testModules.get(2), modules.getFirst().getModule());
     }
 
     @Test
@@ -73,28 +73,28 @@ public class ModulesSorterTest {
                 builtModules.get(2)));
 
         assertEquals(2, modules.size());
-        assertSame(testModules.get(2), modules.get(0).getModule());
+        assertSame(testModules.get(2), modules.getFirst().getModule());
         assertSame(testModules.get(1), modules.get(1).getModule());
     }
 
     @Test
     public void getModules_Overrides() {
 
-        ModuleCrate bm0 = ModuleCrate.of(testModules.get(0)).overrides(M3.class).build();
+        ModuleCrate bm0 = ModuleCrate.of(testModules.getFirst()).overrides(M3.class).build();
         List<ModuleCrate> modules = sorter.uniqueCratesInLoadOrder(List.of(
                 bm0,
                 builtModules.get(3)
         ));
 
         assertEquals(2, modules.size());
-        assertSame(testModules.get(3), modules.get(0).getModule());
-        assertSame(testModules.get(0), modules.get(1).getModule());
+        assertSame(testModules.get(3), modules.getFirst().getModule());
+        assertSame(testModules.getFirst(), modules.get(1).getModule());
     }
 
     @Test
     public void getModules_Overrides_Chain() {
 
-        ModuleCrate bm0 = ModuleCrate.of(testModules.get(0)).overrides(M3.class).build();
+        ModuleCrate bm0 = ModuleCrate.of(testModules.getFirst()).overrides(M3.class).build();
         ModuleCrate bm3 = ModuleCrate.of(testModules.get(3)).overrides(M4.class).build();
 
         List<ModuleCrate> modules = sorter.uniqueCratesInLoadOrder(List.of(
@@ -105,9 +105,9 @@ public class ModulesSorterTest {
         ));
 
         assertEquals(4, modules.size());
-        assertSame(testModules.get(4), modules.get(0).getModule());
+        assertSame(testModules.get(4), modules.getFirst().getModule());
         assertSame(testModules.get(3), modules.get(1).getModule());
-        assertSame(testModules.get(0), modules.get(2).getModule());
+        assertSame(testModules.getFirst(), modules.get(2).getModule());
         assertSame(testModules.get(1), modules.get(3).getModule());
     }
 
@@ -115,7 +115,7 @@ public class ModulesSorterTest {
     public void getModules_OverrideCycle() {
 
         // 0 replaces 3 ; 3 replaces 0
-        ModuleCrate bm0 = ModuleCrate.of(testModules.get(0)).overrides(M3.class).build();
+        ModuleCrate bm0 = ModuleCrate.of(testModules.getFirst()).overrides(M3.class).build();
         ModuleCrate bm3 = ModuleCrate.of(testModules.get(3)).overrides(M0.class).build();
 
         assertThrows(RuntimeException.class, () -> sorter.uniqueCratesInLoadOrder(List.of(bm0, bm3)));
@@ -125,7 +125,7 @@ public class ModulesSorterTest {
     public void getModules_OverrideIndirectCycle() {
 
         // 0 replaces 3 ; 3 replaces 4 ; 4 replaces 0
-        ModuleCrate bm0 = ModuleCrate.of(testModules.get(0)).overrides(M3.class).build();
+        ModuleCrate bm0 = ModuleCrate.of(testModules.getFirst()).overrides(M3.class).build();
         ModuleCrate bm3 = ModuleCrate.of(testModules.get(3)).overrides(M4.class).build();
         ModuleCrate bm4 = ModuleCrate.of(testModules.get(4)).overrides(M0.class).build();
 
@@ -136,7 +136,7 @@ public class ModulesSorterTest {
     public void getModules_OverrideDupe() {
 
         // 0 overrides 3 ; 4 overrides 3
-        ModuleCrate bm0 = ModuleCrate.of(testModules.get(0)).overrides(M3.class).build();
+        ModuleCrate bm0 = ModuleCrate.of(testModules.getFirst()).overrides(M3.class).build();
         ModuleCrate bm4 = ModuleCrate.of(testModules.get(4)).overrides(M3.class).build();
 
         assertThrows(RuntimeException.class, () -> sorter.uniqueCratesInLoadOrder(List.of(bm4, bm0, builtModules.get(3))));

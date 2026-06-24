@@ -24,7 +24,7 @@ import io.bootique.log.BootLogger;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 import java.util.function.Function;
 
 /**
@@ -69,7 +69,7 @@ public abstract class ExternalCommandTerminal implements Terminal {
                 .redirectInput(ProcessBuilder.Redirect.INHERIT)
                 .start();
 
-        if (!p.waitFor(3, TimeUnit.SECONDS)) {
+        if (!p.waitFor(Duration.ofSeconds(3))) {
             logger.trace(() -> "Command '" + toString(command) + "' is stuck, killing");
             p.destroyForcibly();
             return null;

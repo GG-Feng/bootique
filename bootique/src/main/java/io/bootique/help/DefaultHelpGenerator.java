@@ -92,7 +92,7 @@ public class DefaultHelpGenerator implements HelpGenerator {
             case 0: // unexpected
                 break;
             case 1:
-                String description = varLinks.get(0).getDescription();
+                String description = varLinks.getFirst().getDescription();
                 if (description != null) {
                     out.printDescription(description);
                 }

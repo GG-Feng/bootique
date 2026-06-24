@@ -86,10 +86,11 @@ public class InPlacePropertiesMergerTest {
         Map<String, String> props = Collections.singletonMap("a[1]", "50");
         InPlacePropertiesMerger overrider = new InPlacePropertiesMerger(props);
 
-        JsonNode node = YamlReader.read("a:\n" +
-                "  - 1\n" +
-                "  - 5\n" +
-                "  - 10");
+        JsonNode node = YamlReader.read("""
+                a:
+                  - 1
+                  - 5
+                  - 10""");
         overrider.apply(node);
 
         ArrayNode array = (ArrayNode) node.get("a");
@@ -105,9 +106,10 @@ public class InPlacePropertiesMergerTest {
         Map<String, String> props = Collections.singletonMap("a[2]", "50");
         InPlacePropertiesMerger overrider = new InPlacePropertiesMerger(props);
 
-        JsonNode node = YamlReader.read("a:\n" +
-                "  - 1\n" +
-                "  - 5");
+        JsonNode node = YamlReader.read("""
+                a:
+                  - 1
+                  - 5""");
         overrider.apply(node);
 
         ArrayNode array = (ArrayNode) node.get("a");

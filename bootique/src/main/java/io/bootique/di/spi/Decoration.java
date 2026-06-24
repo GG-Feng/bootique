@@ -31,7 +31,7 @@ class Decoration<T> {
     }
 
     void before(DecoratorProvider<T> decoratorProvider) {
-        decorators.add(0, decoratorProvider);
+        decorators.addFirst(decoratorProvider);
     }
 
     void after(DecoratorProvider<T> decoratorProvider) {

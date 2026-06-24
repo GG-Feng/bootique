@@ -78,20 +78,20 @@ public class ClassCallbackRegistry extends CallbackRegistry {
 
     protected void add(Object callback) {
 
-        if (callback instanceof BQBeforeScopeCallback) {
-            this.beforeAll = addToCallbacks(beforeAll, c -> ((BQBeforeScopeCallback) callback).beforeScope(BQTestScope.TEST_CLASS, c));
+        if (callback instanceof BQBeforeScopeCallback scopeCallback) {
+            this.beforeAll = addToCallbacks(beforeAll, c -> scopeCallback.beforeScope(BQTestScope.TEST_CLASS, c));
         }
 
-        if (callback instanceof BQBeforeMethodCallback) {
-            this.beforeEach = addToCallbacks(beforeEach, c -> ((BQBeforeMethodCallback) callback).beforeMethod(BQTestScope.TEST_CLASS, c));
+        if (callback instanceof BQBeforeMethodCallback methodCallback) {
+            this.beforeEach = addToCallbacks(beforeEach, c -> methodCallback.beforeMethod(BQTestScope.TEST_CLASS, c));
         }
 
-        if (callback instanceof BQAfterMethodCallback) {
-            this.afterEach = addToCallbacks(afterEach, c -> ((BQAfterMethodCallback) callback).afterMethod(BQTestScope.TEST_CLASS, c));
+        if (callback instanceof BQAfterMethodCallback methodCallback1) {
+            this.afterEach = addToCallbacks(afterEach, c -> methodCallback1.afterMethod(BQTestScope.TEST_CLASS, c));
         }
 
-        if (callback instanceof BQAfterScopeCallback) {
-            this.afterAll = addToCallbacks(afterAll, c -> ((BQAfterScopeCallback) callback).afterScope(BQTestScope.TEST_CLASS, c));
+        if (callback instanceof BQAfterScopeCallback scopeCallback1) {
+            this.afterAll = addToCallbacks(afterAll, c -> scopeCallback1.afterScope(BQTestScope.TEST_CLASS, c));
         }
     }
 }

@@ -51,7 +51,7 @@ public class TestRuntimesManager {
             localRuntimes.forEach(runtime -> {
                 try {
                     runtime.shutdown();
-                } catch (Exception e) {
+                } catch (Exception _) {
                     // ignore...
                 }
             });

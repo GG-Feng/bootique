@@ -86,7 +86,7 @@ class MethodInjectingProvider<T> extends MemberInjectingProvider<T> {
             String methodSignature = getMethodSignature(method);
 
             // lookup for overridden method
-            List<Method> parentMethods = seenMethods.computeIfAbsent(methodSignature, sig -> new ArrayList<>());
+            List<Method> parentMethods = seenMethods.computeIfAbsent(methodSignature, _ -> new ArrayList<>());
             parentMethods.removeIf(parentMethod -> isMethodOverride(parentMethod, method));
             parentMethods.add(method);
         }

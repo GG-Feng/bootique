@@ -64,7 +64,7 @@ public class BQApp_ImmediateShutdownIT {
             while (!stopped) {
                 try {
                     Thread.sleep(100);
-                } catch (InterruptedException e) {
+                } catch (InterruptedException _) {
                     // ignore...
                 }
             }

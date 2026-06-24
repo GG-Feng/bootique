@@ -50,7 +50,7 @@ class ApplicationIntrospector {
         URL url;
         try {
             url = mainClass.getProtectionDomain().getCodeSource().getLocation();
-        } catch (Exception e) {
+        } catch (Exception _) {
             return null;
         }
 
@@ -86,7 +86,7 @@ class ApplicationIntrospector {
 
                     try {
                         return Class.forName(bottom.getClassName());
-                    } catch (ClassNotFoundException e) {
+                    } catch (ClassNotFoundException _) {
                         // can't load class for some reason...
                         return Bootique.class;
                     }

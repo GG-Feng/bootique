@@ -225,8 +225,8 @@ public class TypeLiteral<T> {
     }
 
     private static Class<?> getRawType(Type type) {
-        if (type instanceof Class) {
-            return (Class<?>) type;
+        if (type instanceof Class<?> class1) {
+            return class1;
         } else if (type instanceof ParameterizedType pt) {
             return (Class<?>) pt.getRawType();
         } else if (type instanceof GenericArrayType gat) {

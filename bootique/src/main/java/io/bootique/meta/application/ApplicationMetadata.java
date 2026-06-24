@@ -132,7 +132,7 @@ public class ApplicationMetadata implements MetadataNode {
             int len = application.cliOptions.size();
             Map<String, List<Integer>> shortNames = new HashMap<>();
             for (int i = 0; i < len; i++) {
-                shortNames.computeIfAbsent(application.cliOptions.get(i).getShortName(), sn -> new ArrayList<>(3)).add(i);
+                shortNames.computeIfAbsent(application.cliOptions.get(i).getShortName(), _ -> new ArrayList<>(3)).add(i);
             }
 
             // wipe out short names conflicting with other short names
@@ -162,7 +162,7 @@ public class ApplicationMetadata implements MetadataNode {
 
                     // we no longer have multiple short name groups in "shortNames", so the size can only be 0 or 1
                     if (conflicting.size() == 1) {
-                        int i = conflicting.get(0);
+                        int i = conflicting.getFirst();
                         OptionMetadata oldOpt = application.cliOptions.get(i);
                         application.cliOptions.set(i, sansShortName(oldOpt));
                     }

@@ -61,7 +61,7 @@ public interface Cli {
             throw new RuntimeException("More than one value specified for option: " + name);
         }
 
-        return allStrings.isEmpty() ? null : allStrings.get(0);
+        return allStrings.isEmpty() ? null : allStrings.getFirst();
     }
 
     /**

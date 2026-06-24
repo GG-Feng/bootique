@@ -38,7 +38,7 @@ public class DefaultInjectorTest {
     public void constructor_SingleModule() {
         final boolean[] configureCalled = new boolean[1];
 
-        BQModule module = binder -> configureCalled[0] = true;
+        BQModule module = _ -> configureCalled[0] = true;
 
         new DefaultInjector(module);
         assertTrue(configureCalled[0]);
@@ -49,9 +49,9 @@ public class DefaultInjectorTest {
 
         final boolean[] configureCalled = new boolean[2];
 
-        BQModule module1 = binder -> configureCalled[0] = true;
+        BQModule module1 = _ -> configureCalled[0] = true;
 
-        BQModule module2 = binder -> configureCalled[1] = true;
+        BQModule module2 = _ -> configureCalled[1] = true;
 
         new DefaultInjector(module1, module2);
         assertTrue(configureCalled[0]);

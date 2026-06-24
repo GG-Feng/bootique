@@ -42,20 +42,20 @@ public class Callback {
 
         Callback callbackWrapper = new Callback();
 
-        if (callback instanceof BQBeforeScopeCallback) {
-            callbackWrapper.beforeAll = new OnlyOnceBeforeScopeCallback((BQBeforeScopeCallback) callback, BQTestScope.GLOBAL);
+        if (callback instanceof BQBeforeScopeCallback scopeCallback) {
+            callbackWrapper.beforeAll = new OnlyOnceBeforeScopeCallback(scopeCallback, BQTestScope.GLOBAL);
         }
 
-        if (callback instanceof BQBeforeMethodCallback) {
-            callbackWrapper.beforeEach = c -> ((BQBeforeMethodCallback) callback).beforeMethod(BQTestScope.GLOBAL, c);
+        if (callback instanceof BQBeforeMethodCallback methodCallback) {
+            callbackWrapper.beforeEach = c -> methodCallback.beforeMethod(BQTestScope.GLOBAL, c);
         }
 
-        if (callback instanceof BQAfterMethodCallback) {
-            callbackWrapper.afterEach = c -> ((BQAfterMethodCallback) callback).afterMethod(BQTestScope.GLOBAL, c);
+        if (callback instanceof BQAfterMethodCallback methodCallback1) {
+            callbackWrapper.afterEach = c -> methodCallback1.afterMethod(BQTestScope.GLOBAL, c);
         }
 
-        if (callback instanceof BQAfterScopeCallback) {
-            callbackWrapper.afterAll = c -> ((BQAfterScopeCallback) callback).afterScope(BQTestScope.GLOBAL, c);
+        if (callback instanceof BQAfterScopeCallback scopeCallback1) {
+            callbackWrapper.afterAll = c -> scopeCallback1.afterScope(BQTestScope.GLOBAL, c);
         }
 
         return callbackWrapper;

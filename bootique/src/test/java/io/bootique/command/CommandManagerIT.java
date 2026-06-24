@@ -57,7 +57,7 @@ public class CommandManagerIT {
     @Test
     public void defaultAndHelpAndModuleCommands() {
 
-        Command defaultCommand = cli -> CommandOutcome.succeeded();
+        Command defaultCommand = _ -> CommandOutcome.succeeded();
         BQModule defaultCommandModule = binder -> BQCoreModule.extend(binder).setDefaultCommand(defaultCommand);
 
         BQRuntime runtime = appManager.runtime(Bootique.app().modules(M0.class, M1.class).module(defaultCommandModule));

@@ -70,24 +70,24 @@ public class BQTestToolHandler implements BeforeEachCallback, AfterEachCallback,
         ExtensionContext rootContext = classContext.getRoot();
         GlobalCallbacks globalCallbacks = (GlobalCallbacks) rootContext
                 .getStore(NAMESPACE)
-                .getOrComputeIfAbsent(GLOBAL_CALLBACKS, s -> new GlobalCallbacks(rootContext));
+                .getOrComputeIfAbsent(GLOBAL_CALLBACKS, _ -> new GlobalCallbacks(rootContext));
 
         return (CallbackRegistry) classContext
                 .getStore(NAMESPACE)
-                .getOrComputeIfAbsent(GLOBAL_CALLBACK_REGISTRY, s -> GlobalCallbackRegistry.create(context, globalCallbacks));
+                .getOrComputeIfAbsent(GLOBAL_CALLBACK_REGISTRY, _ -> GlobalCallbackRegistry.create(context, globalCallbacks));
     }
 
     protected CallbackRegistry getOrCreateClassCallbackRegistry(ExtensionContext context) {
         // storing in ClassExtensionContext
         return (CallbackRegistry) HandlerUtil.getClassContext(context)
                 .getStore(NAMESPACE)
-                .getOrComputeIfAbsent(CLASS_CALLBACK_REGISTRY, s -> ClassCallbackRegistry.create(context));
+                .getOrComputeIfAbsent(CLASS_CALLBACK_REGISTRY, _ -> ClassCallbackRegistry.create(context));
     }
 
     protected CallbackRegistry getOrCreateMethodCallbackRegistry(ExtensionContext context) {
         // storing in leaf context whatever it is
         return (CallbackRegistry) context
                 .getStore(NAMESPACE)
-                .getOrComputeIfAbsent(METHOD_CALLBACK_REGISTRY, s -> MethodCallbackRegistry.create(context));
+                .getOrComputeIfAbsent(METHOD_CALLBACK_REGISTRY, _ -> MethodCallbackRegistry.create(context));
     }
 }

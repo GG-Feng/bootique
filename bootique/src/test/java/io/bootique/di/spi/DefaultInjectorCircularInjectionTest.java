@@ -46,10 +46,10 @@ public class DefaultInjectorCircularInjectionTest {
             injector.getInstance(MockInterface1.class);
             fail("Circular dependency is not detected.");
         }
-        catch (DIRuntimeException e) {
+        catch (DIRuntimeException _) {
             // expected
         }
-        catch (StackOverflowError e) {
+        catch (StackOverflowError _) {
             fail("Circular dependency is not detected, causing stack overflow");
         }
     }
@@ -85,10 +85,10 @@ public class DefaultInjectorCircularInjectionTest {
             injector.getInstance(MockInterface1.class);
             fail("Circular dependency is not detected.");
         }
-        catch (DIRuntimeException e) {
+        catch (DIRuntimeException _) {
             // expected
         }
-        catch (StackOverflowError e) {
+        catch (StackOverflowError _) {
             fail("Circular dependency is not detected, causing stack overflow");
         }
     }

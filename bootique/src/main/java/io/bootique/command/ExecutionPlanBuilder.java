@@ -66,7 +66,7 @@ public class ExecutionPlanBuilder {
         Map<Class<? extends Command>, CommandDecorator.Builder> mergedMutable
                 = new HashMap<>((int) (decoratorSet.size() / 0.75));
 
-        decoratorSet.forEach(ref -> mergedMutable.computeIfAbsent(ref.getCommandType(), c -> CommandDecorator.builder())
+        decoratorSet.forEach(ref -> mergedMutable.computeIfAbsent(ref.getCommandType(), _ -> CommandDecorator.builder())
                 .copyFrom(ref.getDecorator()));
 
         Map<Class<? extends Command>, CommandDecorator> merged = new HashMap<>();

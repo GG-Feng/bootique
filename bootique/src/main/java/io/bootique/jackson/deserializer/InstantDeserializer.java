@@ -82,7 +82,7 @@ class InstantDeserializer<T extends Temporal> extends JSR310DateTimeDeserializer
         this.parsedToValue = parsedToValue;
         this.fromMilliseconds = fromMilliseconds;
         this.fromNanoseconds = fromNanoseconds;
-        this.adjust = adjust == null ? ((d, z) -> d) : adjust;
+        this.adjust = adjust == null ? ((d, _) -> d) : adjust;
     }
 
     @SuppressWarnings("unchecked")

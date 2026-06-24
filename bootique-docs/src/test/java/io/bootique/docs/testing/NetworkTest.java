@@ -57,7 +57,7 @@ public class NetworkTest {
         }
 
         public BQModule moduleReplacingConnectors() {
-            return b -> {
+            return _ -> {
             };
         }
     }

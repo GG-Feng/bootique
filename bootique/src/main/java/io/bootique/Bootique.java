@@ -286,7 +286,7 @@ public class Bootique {
                 if (o.forkedToBackground()) {
                     try {
                         Thread.currentThread().join();
-                    } catch (InterruptedException e) {
+                    } catch (InterruptedException _) {
                         // interruption of a running daemon is a normal event, so return success
                     }
                 }

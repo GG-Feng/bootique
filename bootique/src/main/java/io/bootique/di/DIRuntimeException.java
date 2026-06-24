@@ -19,11 +19,14 @@
 
 package io.bootique.di;
 
+import java.io.Serial;
+
 /**
  * A runtime exception thrown on DI misconfiguration.
  */
 public class DIRuntimeException extends RuntimeException {
 
+    @Serial
     private static final long serialVersionUID = 396131653561690312L;
 
     private InjectionTraceElement[] injectionTrace = {};

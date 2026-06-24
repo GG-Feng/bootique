@@ -61,9 +61,10 @@ public class ZoneOffSetDeserializerIT extends DeserializerTestBase {
 
     @Test
     public void deserialization04() throws IOException {
-        Bean1 bean1 = deserialize(Bean1.class, "a: \"x\"\n" +
-                "c:\n" +
-                "  zoneOffset: +17:10");
+        Bean1 bean1 = deserialize(Bean1.class, """
+                a: "x"
+                c:
+                  zoneOffset: +17:10""");
         assertEquals(ZoneOffset.ofHoursMinutes(17, 10), bean1.c.zoneOffset);
     }
 

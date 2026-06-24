@@ -63,7 +63,7 @@ public class ConfigurationFactory_VarsIT {
 
         O5 b = runtime.getInstance(ConfigurationFactory.class).config(O5.class, "testOverrideValueArray");
 
-        assertEquals("i", b.h.get(0));
+        assertEquals("i", b.h.getFirst());
         assertEquals("J", b.h.get(1));
         assertEquals("k", b.h.get(2));
     }

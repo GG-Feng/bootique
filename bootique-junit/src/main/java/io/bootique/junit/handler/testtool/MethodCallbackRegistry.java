@@ -58,32 +58,28 @@ public class MethodCallbackRegistry extends CallbackRegistry {
             return false;
         }
 
-        switch (a.value()) {
-            case TEST_METHOD:
-                return true;
-            case IMPLIED:
-                // instance fields with no explicit scope should be treated as TEST_CLASS
-                return !ReflectionUtils.isStatic(callbackField);
-            default:
-                return false;
-        }
+        return switch (a.value()) {
+            case TEST_METHOD -> true;
+            case IMPLIED -> !ReflectionUtils.isStatic(callbackField);
+            default -> false;
+        };
     }
 
     protected void add(Object callback) {
-        if (callback instanceof BQBeforeScopeCallback) {
-            this.beforeEach = addToCallbacks(beforeEach, c -> ((BQBeforeScopeCallback) callback).beforeScope(BQTestScope.TEST_METHOD, c));
+        if (callback instanceof BQBeforeScopeCallback scopeCallback) {
+            this.beforeEach = addToCallbacks(beforeEach, c -> scopeCallback.beforeScope(BQTestScope.TEST_METHOD, c));
         }
 
-        if (callback instanceof BQBeforeMethodCallback) {
-            this.beforeEach = addToCallbacks(beforeEach, c -> ((BQBeforeMethodCallback) callback).beforeMethod(BQTestScope.TEST_METHOD, c));
+        if (callback instanceof BQBeforeMethodCallback methodCallback) {
+            this.beforeEach = addToCallbacks(beforeEach, c -> methodCallback.beforeMethod(BQTestScope.TEST_METHOD, c));
         }
 
-        if (callback instanceof BQAfterMethodCallback) {
-            this.afterEach = addToCallbacks(afterEach, c -> ((BQAfterMethodCallback) callback).afterMethod(BQTestScope.TEST_METHOD, c));
+        if (callback instanceof BQAfterMethodCallback methodCallback1) {
+            this.afterEach = addToCallbacks(afterEach, c -> methodCallback1.afterMethod(BQTestScope.TEST_METHOD, c));
         }
 
-        if (callback instanceof BQAfterScopeCallback) {
-            this.afterEach = addToCallbacks(afterEach, c -> ((BQAfterScopeCallback) callback).afterScope(BQTestScope.TEST_METHOD, c));
+        if (callback instanceof BQAfterScopeCallback scopeCallback1) {
+            this.afterEach = addToCallbacks(afterEach, c -> scopeCallback1.afterScope(BQTestScope.TEST_METHOD, c));
         }
     }
 }

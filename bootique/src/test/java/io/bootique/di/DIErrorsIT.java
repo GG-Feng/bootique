@@ -194,7 +194,7 @@ public class DIErrorsIT {
     interface Foo  {
         default String doIt() {
             return "foo";
-        };
+        }
     }
     interface Bar  {}
     interface Baz  {}

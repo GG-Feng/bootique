@@ -34,7 +34,7 @@ public interface ConfigHelpGenerator {
     void append(Appendable out, Predicate<MetadataNode> predicate);
 
     default void append(Appendable out) {
-        append(out, metadataNode -> true);
+        append(out, _ -> true);
     }
 
     default String generate() {

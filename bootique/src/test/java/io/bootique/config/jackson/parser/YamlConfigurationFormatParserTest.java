@@ -29,7 +29,6 @@ import java.io.InputStream;
 import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URISyntaxException;
-import java.net.URL;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -54,20 +53,20 @@ public class YamlConfigurationFormatParserTest {
 		JacksonService jacksonService = new DefaultJacksonService();
 		ConfigurationFormatParser parser = new YamlConfigurationFormatParser(jacksonService);
 
-		assertTrue(parser.shouldParse(new URL("file://tmp/test.yml"), ""));
-		assertTrue(parser.shouldParse(new URL("file://tmp/test.yml"), null));
-		assertTrue(parser.shouldParse(new URL("file://tmp/test.yml"), "application/x-unknown"));
-		assertTrue(parser.shouldParse(new URL("file://tmp/test.yml?query=abc"), ""));
+		assertTrue(parser.shouldParse(URI.create("file://tmp/test.yml").toURL(), ""));
+		assertTrue(parser.shouldParse(URI.create("file://tmp/test.yml").toURL(), null));
+		assertTrue(parser.shouldParse(URI.create("file://tmp/test.yml").toURL(), "application/x-unknown"));
+		assertTrue(parser.shouldParse(URI.create("file://tmp/test.yml?query=abc").toURL(), ""));
 
-		assertTrue(parser.shouldParse(new URL("https://example.com/test.yaml?query=abc"), ""));
-		assertTrue(parser.shouldParse(new URL("https://example.com/test.yaml?query=abc"), null));
-		assertTrue(parser.shouldParse(new URL("https://example.com/test.yaml?query=abc"), "application/x-yaml"));
-		assertTrue(parser.shouldParse(new URL("https://example.com/test?query=abc"), "application/x-yaml"));
-		assertTrue(parser.shouldParse(new URL("https://example.com/test.js?query=abc"), "application/x-yaml"));
+		assertTrue(parser.shouldParse(URI.create("https://example.com/test.yaml?query=abc").toURL(), ""));
+		assertTrue(parser.shouldParse(URI.create("https://example.com/test.yaml?query=abc").toURL(), null));
+		assertTrue(parser.shouldParse(URI.create("https://example.com/test.yaml?query=abc").toURL(), "application/x-yaml"));
+		assertTrue(parser.shouldParse(URI.create("https://example.com/test?query=abc").toURL(), "application/x-yaml"));
+		assertTrue(parser.shouldParse(URI.create("https://example.com/test.js?query=abc").toURL(), "application/x-yaml"));
 
-		assertFalse(parser.shouldParse(new URL("https://example.com/test.js?query=yaml"), "application/x-unknown"));
-		assertFalse(parser.shouldParse(new URL("https://example.com/test.js?query=yaml"), ""));
-		assertFalse(parser.shouldParse(new URL("https://example.com/test.js?query=yaml"), null));
+		assertFalse(parser.shouldParse(URI.create("https://example.com/test.js?query=yaml").toURL(), "application/x-unknown"));
+		assertFalse(parser.shouldParse(URI.create("https://example.com/test.js?query=yaml").toURL(), ""));
+		assertFalse(parser.shouldParse(URI.create("https://example.com/test.js?query=yaml").toURL(), null));
 	}
 
     @Test

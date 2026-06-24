@@ -111,7 +111,7 @@ public abstract class PathSegment<T extends JsonNode> implements Iterable<PathSe
     }
 
     public Optional<PathSegment<?>> lastPathComponent() {
-        return StreamSupport.stream(spliterator(), false).reduce((a, b) -> b);
+        return StreamSupport.stream(spliterator(), false).reduce((_, b) -> b);
     }
 
     public JsonNode getNode() {

@@ -55,7 +55,7 @@ public class TestAppManager implements BeforeEachCallback, AfterEachCallback {
             localRuntimes.forEach(runtime -> {
                 try {
                     runtime.shutdown();
-                } catch (Exception e) {
+                } catch (Exception _) {
                     // ignore...
                 }
             });

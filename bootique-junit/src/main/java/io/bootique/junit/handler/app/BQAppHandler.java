@@ -60,18 +60,18 @@ public class BQAppHandler implements BeforeAllCallback, BeforeEachCallback, Afte
     protected BQAppRegistry getOrCreateGlobalAppRegistry(ExtensionContext context) {
         return (BQAppRegistry) context.getRoot()
                 .getStore(NAMESPACE)
-                .getOrComputeIfAbsent(GLOBAL_REGISTRY, s -> new GlobalAppRegistry());
+                .getOrComputeIfAbsent(GLOBAL_REGISTRY, _ -> new GlobalAppRegistry());
     }
 
     protected BQAppRegistry getOrCreateClassAppRegistry(ExtensionContext context) {
         return (BQAppRegistry) HandlerUtil.getClassContext(context)
                 .getStore(NAMESPACE)
-                .getOrComputeIfAbsent(CLASS_REGISTRY, s -> new ClassAppRegistry());
+                .getOrComputeIfAbsent(CLASS_REGISTRY, _ -> new ClassAppRegistry());
     }
 
     protected BQAppRegistry getOrCreateMethodAppRegistry(ExtensionContext context) {
         return (BQAppRegistry) context
                 .getStore(NAMESPACE)
-                .getOrComputeIfAbsent(METHOD_REGISTRY, s -> new MethodAppRegistry());
+                .getOrComputeIfAbsent(METHOD_REGISTRY, _ -> new MethodAppRegistry());
     }
 }

@@ -82,7 +82,7 @@ public class Bytes implements Comparable<Bytes> {
     private static long parseAmount(String amount) {
         try {
             return Long.parseLong(amount);
-        } catch (NumberFormatException e) {
+        } catch (NumberFormatException _) {
             throw new IllegalArgumentException("Invalid bytes amount: " + amount);
         }
     }

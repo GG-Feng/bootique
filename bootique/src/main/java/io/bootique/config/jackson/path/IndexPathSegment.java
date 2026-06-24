@@ -122,7 +122,7 @@ public class IndexPathSegment extends PathSegment<ArrayNode> {
         int index;
         try {
             index = Integer.parseInt(indexString);
-        } catch (NumberFormatException nfex) {
+        } catch (NumberFormatException _) {
             throw new IllegalArgumentException("Non-int array index. Must be in format [NNN]. Instead got " + indexWithParenthesis);
         }
 

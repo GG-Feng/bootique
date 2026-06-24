@@ -82,7 +82,7 @@ public class ApplicationMetadataIT {
 
     @Test
     public void boundVar() {
-        BQModule m = b -> {
+        BQModule m = _ -> {
         };
 
         BQRuntime runtime = appManager.runtime(Bootique.app()

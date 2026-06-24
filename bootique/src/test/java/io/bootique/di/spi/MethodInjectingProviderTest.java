@@ -45,16 +45,16 @@ public class MethodInjectingProviderTest {
 
         List<Method> methodList = methods.get(methodSig[0]);
         assertEquals(1, methodList.size());
-        assertEquals(Class2.class, methodList.get(0).getDeclaringClass());
+        assertEquals(Class2.class, methodList.getFirst().getDeclaringClass());
 
         methodList = methods.get(methodSig[1]);
         assertEquals(2, methodList.size());
-        assertEquals(Class1.class, methodList.get(0).getDeclaringClass());
+        assertEquals(Class1.class, methodList.getFirst().getDeclaringClass());
         assertEquals(Class2.class, methodList.get(1).getDeclaringClass());
 
         methodList = methods.get(methodSig[2]);
         assertEquals(1, methodList.size());
-        assertEquals(Class2.class, methodList.get(0).getDeclaringClass());
+        assertEquals(Class2.class, methodList.getFirst().getDeclaringClass());
     }
 
     @Test

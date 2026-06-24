@@ -29,7 +29,6 @@ import java.io.InputStream;
 import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URISyntaxException;
-import java.net.URL;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -53,20 +52,20 @@ public class JsonConfigurationFormatParserTest {
         JacksonService jacksonService = new DefaultJacksonService();
         ConfigurationFormatParser parser = new JsonConfigurationFormatParser(jacksonService);
 
-        assertTrue(parser.shouldParse(new URL("file://tmp/test.json"), ""));
-        assertTrue(parser.shouldParse(new URL("file://tmp/test.json"), null));
-        assertTrue(parser.shouldParse(new URL("file://tmp/test.json"), "application/x-unknown"));
-        assertTrue(parser.shouldParse(new URL("file://tmp/test.json?query=abc"), ""));
+        assertTrue(parser.shouldParse(URI.create("file://tmp/test.json").toURL(), ""));
+        assertTrue(parser.shouldParse(URI.create("file://tmp/test.json").toURL(), null));
+        assertTrue(parser.shouldParse(URI.create("file://tmp/test.json").toURL(), "application/x-unknown"));
+        assertTrue(parser.shouldParse(URI.create("file://tmp/test.json?query=abc").toURL(), ""));
 
-        assertTrue(parser.shouldParse(new URL("https://example.com/test.json?query=abc"), ""));
-        assertTrue(parser.shouldParse(new URL("https://example.com/test.json?query=abc"), null));
-        assertTrue(parser.shouldParse(new URL("https://example.com/test.json?query=abc"), "application/json"));
-        assertTrue(parser.shouldParse(new URL("https://example.com/test?query=abc"), "application/json"));
-        assertTrue(parser.shouldParse(new URL("https://example.com/test.js?query=abc"), "application/json"));
+        assertTrue(parser.shouldParse(URI.create("https://example.com/test.json?query=abc").toURL(), ""));
+        assertTrue(parser.shouldParse(URI.create("https://example.com/test.json?query=abc").toURL(), null));
+        assertTrue(parser.shouldParse(URI.create("https://example.com/test.json?query=abc").toURL(), "application/json"));
+        assertTrue(parser.shouldParse(URI.create("https://example.com/test?query=abc").toURL(), "application/json"));
+        assertTrue(parser.shouldParse(URI.create("https://example.com/test.js?query=abc").toURL(), "application/json"));
 
-        assertFalse(parser.shouldParse(new URL("https://example.com/test.js?query=json"), "application/x-unknown"));
-        assertFalse(parser.shouldParse(new URL("https://example.com/test.js?query=json"), ""));
-        assertFalse(parser.shouldParse(new URL("https://example.com/test.js?query=json"), null));
+        assertFalse(parser.shouldParse(URI.create("https://example.com/test.js?query=json").toURL(), "application/x-unknown"));
+        assertFalse(parser.shouldParse(URI.create("https://example.com/test.js?query=json").toURL(), ""));
+        assertFalse(parser.shouldParse(URI.create("https://example.com/test.js?query=json").toURL(), null));
     }
 
 

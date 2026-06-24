@@ -65,7 +65,7 @@ public class DefaultRunner implements Runner {
 
         return commandManager.getPublicDefaultCommand() // 1. runtime default command
                 .orElse(commandManager.getPublicHelpCommand() // 2. help command
-                        .orElse(cli -> CommandOutcome.succeeded())); // 3. placeholder noop command
+                        .orElse(_ -> CommandOutcome.succeeded())); // 3. placeholder noop command
     }
 
 }

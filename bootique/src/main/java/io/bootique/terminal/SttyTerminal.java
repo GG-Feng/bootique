@@ -82,7 +82,7 @@ public class SttyTerminal extends ExternalCommandTerminal {
             if (matcher.find()) {
                 try {
                     return Integer.parseInt(matcher.group(1));
-                } catch (NumberFormatException e) {
+                } catch (NumberFormatException _) {
                     logger.trace(() ->
                             "Unexpected output for '"
                                     + ExternalCommandTerminal.toString(getColumnsCommand())

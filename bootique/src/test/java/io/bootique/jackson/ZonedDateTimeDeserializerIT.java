@@ -52,9 +52,10 @@ public class ZonedDateTimeDeserializerIT extends DeserializerTestBase {
 
     @Test
     public void deserialization03() throws IOException {
-        Bean1 bean1 = deserialize(Bean1.class, "a: \"x\"\n" +
-                "c:\n" +
-                "  zonedDateTime: 2017-09-02T10:15:30+01:00");
+        Bean1 bean1 = deserialize(Bean1.class, """
+                a: "x"
+                c:
+                  zonedDateTime: 2017-09-02T10:15:30+01:00""");
         assertEquals(ZonedDateTime.of(2017, 9, 2, 10, 15, 30, 0, ZoneOffset.ofHours(1)), bean1.c.zonedDateTime);
     }
 

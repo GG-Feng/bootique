@@ -161,7 +161,7 @@ public class DefaultRunnerTest {
         Cli cli = cli(cliCommand);
 
         ExecutionPlanBuilder planBuilder = new ExecutionPlanBuilder(
-                () -> args -> cli,
+                () -> _ -> cli,
                 () -> commandManager,
                 () -> null,
                 Map.of(),

@@ -53,7 +53,7 @@ public class HelpConfigCommand extends CommandWithMetadata {
         List<String> arguments = cli.optionStrings(getMetadata().getName());
 
         Predicate<MetadataNode> predicate = (arguments.size() == 0)
-                ? o -> true
+                ? _ -> true
                 : o -> arguments.contains(o.getName());
 
         StringBuilder out = new StringBuilder();

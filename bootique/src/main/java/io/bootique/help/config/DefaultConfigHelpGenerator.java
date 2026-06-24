@@ -99,7 +99,7 @@ public class DefaultConfigHelpGenerator implements ConfigHelpGenerator {
         // using the underlying appender for config section body. Unlike HelpAppender it allows
         // controlling any number of nested offsets
         ConfigSectionGenerator generator = new ConfigSectionGenerator(out.getAppender().withOffset(DEFAULT_OFFSET), new HashSet<>());
-        ConfigMetadataNode last = configs.get(configs.size() - 1);
+        ConfigMetadataNode last = configs.getLast();
 
         for (ConfigMetadataNode c : configs) {
             printConfiguration(generator, c);

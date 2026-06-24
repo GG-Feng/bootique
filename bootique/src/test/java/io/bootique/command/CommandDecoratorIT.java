@@ -302,7 +302,7 @@ public class CommandDecoratorIT {
                 // let shutdown finish...
                 try {
                     Thread.sleep(80);
-                } catch (InterruptedException e) {
+                } catch (InterruptedException _) {
                     // ignore....
                 }
             }

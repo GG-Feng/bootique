@@ -52,7 +52,7 @@ public class ModuleMetadataIT {
     @Test
     public void customModule() {
         ModulesMetadata md = appManager.runtime(Bootique.app()
-                        .module(b -> {
+                        .module(_ -> {
                         }))
                 .getInstance(ModulesMetadata.class);
 
@@ -62,7 +62,7 @@ public class ModuleMetadataIT {
     @Test
     public void customNamedModule() {
 
-        BQModule m = b -> {
+        BQModule m = _ -> {
         };
         ModuleCrate crate = ModuleCrate.of(m).moduleName("mymodule").build();
         BQRuntime runtime = appManager.runtime(Bootique.app().crate(crate));

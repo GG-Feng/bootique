@@ -136,7 +136,7 @@ public class ConcurrentInjectorIT {
                 for (int i = 0; i < iterations; i++) {
                     action.run();
                 }
-            } catch (InterruptedException e) {
+            } catch (InterruptedException _) {
                 throw new RuntimeException("Latch wait interrupted");
             }
         };

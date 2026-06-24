@@ -102,7 +102,7 @@ public class Duration implements Comparable<Duration> {
     private static double parseAmount(String amount) {
         try {
             return Double.parseDouble(amount);
-        } catch (NumberFormatException e) {
+        } catch (NumberFormatException _) {
             throw new IllegalArgumentException("Invalid time amount: " + amount);
         }
     }

@@ -53,7 +53,7 @@ class ModuleGraph {
      * This implementation allows the creation of multi-edges and self-loops.
      */
     void add(ModuleCrate from, ModuleCrate to) {
-        neighbors.computeIfAbsent(from, k -> new ArrayList<>()).add(to);
+        neighbors.computeIfAbsent(from, _ -> new ArrayList<>()).add(to);
         this.add(to);
     }
 
@@ -64,7 +64,7 @@ class ModuleGraph {
         Map<ModuleCrate, Integer> result = new LinkedHashMap<>(neighbors.size());
 
         neighbors.forEach((from, neighbors) -> {
-            neighbors.forEach(to -> result.compute(to, (k, old) -> {
+            neighbors.forEach(to -> result.compute(to, (_, old) -> {
                 if (old == null) {
                     return 1;
                 }

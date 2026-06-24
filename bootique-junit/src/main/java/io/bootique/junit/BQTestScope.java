@@ -44,5 +44,5 @@ public enum BQTestScope {
      * An implied scope based on whether the tool field is declared as a static or an instance variable. Static
      * corresponds to {@link #TEST_CLASS} scope, while instance - to {@link #TEST_METHOD}.
      */
-    IMPLIED;
+    IMPLIED
 }

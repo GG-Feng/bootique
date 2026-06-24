@@ -169,7 +169,7 @@ public class DefaultInjectorBindingTest {
 
     @Test
     public void getKeysEmptyInjector() {
-        BQModule module = binder -> {};
+        BQModule module = _ -> {};
         Injector injector = DIBootstrap.injectorBuilder(module).build();
 
         Set<Key<?>> keys = injector.getKeys();

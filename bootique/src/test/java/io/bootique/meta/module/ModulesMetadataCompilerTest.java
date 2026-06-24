@@ -43,7 +43,7 @@ public class ModulesMetadataCompilerTest {
     private ModulesMetadataCompiler createCompiler() {
         ConfigMetadataCompiler configCompiler = new ConfigMetadataCompiler(
                 new DefaultBootLogger(true),
-                c -> Stream.empty(),
+                _ -> Stream.empty(),
                 Collections.emptyMap());
         return new ModulesMetadataCompiler(configCompiler);
     }
@@ -51,7 +51,7 @@ public class ModulesMetadataCompilerTest {
     // https://github.com/bootique/bootique/issues/372
     @Test
     public void overlappingConfigPrefixes() {
-        BQModule module = b -> {
+        BQModule module = _ -> {
         };
         ModuleCrate crate = ModuleCrate.of(module)
                 .moduleName("M1")
@@ -76,7 +76,7 @@ public class ModulesMetadataCompilerTest {
     // https://github.com/bootique/bootique/issues/372
     @Test
     public void dottedConfigPath_NoExplicitParent() {
-        BQModule module = b -> {
+        BQModule module = _ -> {
         };
         ModuleCrate crate = ModuleCrate.of(module)
                 .moduleName("M1")
@@ -100,7 +100,7 @@ public class ModulesMetadataCompilerTest {
     // https://github.com/bootique/bootique/issues/372
     @Test
     public void deepDottedConfigPath_NoExplicitAncestors() {
-        BQModule module = b -> {
+        BQModule module = _ -> {
         };
         ModuleCrate crate = ModuleCrate.of(module)
                 .moduleName("M1")
@@ -125,7 +125,7 @@ public class ModulesMetadataCompilerTest {
 
     @Test
     public void multipleChildrenUnderSameParent() {
-        BQModule module = b -> {
+        BQModule module = _ -> {
         };
         ModuleCrate crate = ModuleCrate.of(module)
                 .moduleName("M1")
@@ -147,7 +147,7 @@ public class ModulesMetadataCompilerTest {
 
     @Test
     public void pathConflict_ContainerAlreadyAValue() {
-        BQModule module = b -> {
+        BQModule module = _ -> {
         };
         // "parent" compiled as a value (String), then "parent.child" tries to use it as a container
         ModuleCrate crate = ModuleCrate.of(module)
@@ -161,7 +161,7 @@ public class ModulesMetadataCompilerTest {
 
     @Test
     public void nonOverlappingRoots() {
-        BQModule module = b -> {
+        BQModule module = _ -> {
         };
         ModuleCrate crate = ModuleCrate.of(module)
                 .moduleName("M1")
@@ -180,19 +180,19 @@ public class ModulesMetadataCompilerTest {
 
     @Test
     public void invalidPath_StartsWithDot() {
-        ModuleCrate crate = ModuleCrate.of(b -> {}).config(".parent", ParentConfig.class).build();
+        ModuleCrate crate = ModuleCrate.of(_ -> {}).config(".parent", ParentConfig.class).build();
         assertThrows(IllegalArgumentException.class, () -> createCompiler().compile(List.of(crate)));
     }
 
     @Test
     public void invalidPath_EndsWithDot() {
-        ModuleCrate crate = ModuleCrate.of(b -> {}).config("parent.", ParentConfig.class).build();
+        ModuleCrate crate = ModuleCrate.of(_ -> {}).config("parent.", ParentConfig.class).build();
         assertThrows(IllegalArgumentException.class, () -> createCompiler().compile(List.of(crate)));
     }
 
     @Test
     public void invalidPath_RepeatingDots() {
-        ModuleCrate crate = ModuleCrate.of(b -> {}).config("parent..child", ParentConfig.class).build();
+        ModuleCrate crate = ModuleCrate.of(_ -> {}).config("parent..child", ParentConfig.class).build();
         assertThrows(IllegalArgumentException.class, () -> createCompiler().compile(List.of(crate)));
     }
 
